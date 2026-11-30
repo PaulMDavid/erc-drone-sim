@@ -34,6 +34,10 @@ impl Session {
         &self.vehicle
     }
 
+    pub fn wind_field(&self) -> &WindField {
+        &self.wind
+    }
+
     /// Air velocity at the vehicle during the last physics step, NED.
     pub fn wind_ned(&self) -> Vector3<f64> {
         self.wind_ned

@@ -89,5 +89,8 @@ each frame is split into physics steps no longer than `run.max_step_s` (1 ms).
 3. Sensors crate: TF-Luna (`rng_1`), GPS, simulated Pi camera for the autonomy stack.
 4. Find out why the demo draws 25-46 A while steady hover needs about 3.5 A (suspect: the attitude loop
    oscillating fast against the fixture's motor dynamics).
-5. Vortex-ring state model, feet contact, guard-ring effects; CFD (OpenFOAM on the CAD) for drag areas.
-6. Validation against flight logs: hover throttle, step responses, wind drift.
+5. **CFD (next step after the measurements):** OpenFOAM on the measured CAD. First the body drag per axis (props
+   removed) to fill `drag_area_m2`; then rotors as actuator discs to calibrate ground effect, guard-ring and
+   rotor-rotor interference. Results feed the fast model as coefficients; CFD itself is far too slow to fly with.
+6. Vortex-ring state model, feet contact.
+7. Validation against flight logs: hover throttle, step responses, wind drift.

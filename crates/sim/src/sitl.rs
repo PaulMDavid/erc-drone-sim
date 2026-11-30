@@ -54,7 +54,7 @@ pub fn run(
         link.send(&session.sensor_frame())?;
         last_frame = Some(packet.frame_count);
         if let Some(view) = &mut view {
-            view.log(session.vehicle(), session.wind_ned())?;
+            view.log(session.vehicle(), session.wind_ned(), session.wind_field())?;
         }
 
         let v = session.vehicle();

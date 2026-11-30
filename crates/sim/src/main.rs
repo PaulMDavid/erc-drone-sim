@@ -4,6 +4,8 @@
 mod check;
 mod session;
 mod sitl;
+#[cfg(feature = "viewer")]
+mod stl;
 #[cfg_attr(not(feature = "viewer"), path = "viewer_stub.rs")]
 mod viewer;
 
