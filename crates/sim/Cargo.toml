@@ -1,0 +1,22 @@
+[package]
+name = "dronesim"
+description = "Drone simulator binary: parameter check and ArduPilot SITL physics backend."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "dronesim"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+nalgebra.workspace = true
+drone-params.workspace = true
+drone-physics.workspace = true
+drone-wind.workspace = true
+ardupilot-json.workspace = true
+
+[lints]
+workspace = true

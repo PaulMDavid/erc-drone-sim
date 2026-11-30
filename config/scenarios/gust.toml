@@ -1,0 +1,15 @@
+name = "light wind + side gust"
+
+[wind.mean]
+speed_mps = 2.0
+from_direction_deg = 0.0     # from the north
+reference_height_m = 10.0
+roughness_length_m = 0.03
+
+[wind.turbulence]
+seed = 2
+
+[[wind.gusts]]
+start_s = 30.0
+duration_s = 2.0
+peak_ned_mps = [0.0, 6.0, 0.0]   # 6 m/s towards the east

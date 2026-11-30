@@ -1,0 +1,71 @@
+# MAVEX V2 (ERC drone, TU Berlin). Body frame FRD: x forward, y right, z down.
+# Datum: centre of the four motor axes, in the propeller plane. All positions are from the datum.
+#
+# Rule: every value has a source. Unknown -> { todo = "..." }. `dronesim check` lists them.
+# Measurement procedures: ../MEASUREMENTS.md (section numbers in the TODOs).
+
+name = "MAVEX V2"
+
+[environment]
+gravity_mps2 = { value = 9.80665, source = "standard gravity; Berlin local g is 9.813 (+0.06 %), set if needed" }
+air_density_kgpm3 = { value = 1.225, source = "ISA sea level, 15 C; replace with field temperature/pressure (MEASUREMENTS.md 9)" }
+
+[airframe]
+mass_kg = { todo = "weigh ready-to-fly incl. battery and payload (MEASUREMENTS.md 1)" }
+cog_from_datum_m = { todo = "balance test on 2 axes + hang test for height (MEASUREMENTS.md 2)" }
+inertia_diag_kgm2 = { todo = "bifilar/trifilar pendulum per axis (MEASUREMENTS.md 3)" }
+inertia_products_kgm2 = { todo = "from CAD once masses are weighed, or [0,0,0] if CAD shows < 5 % of the diagonal (MEASUREMENTS.md 3)" }
+drag_area_m2 = { todo = "drift test in steady wind or OpenFOAM on the CAD (MEASUREMENTS.md 8)" }
+datum_height_on_ground_m = { todo = "propeller plane height above the table, drone standing on its feet (MEASUREMENTS.md 2)" }
+
+[propeller]
+diameter_m = { value = 0.128, source = "measured 128 mm, MAVEX_V2_measurements.xlsx row 10 (2026-11-30)" }
+pitch_m = { todo = "read on the prop hub; hardware list says '5153', usually 5.1 in dia x 5.3 in pitch (0.1346 m), confirm brand/label (MEASUREMENTS.md 5)" }
+blade_count = { value = 3, source = "hardware list 26_27, Drone tab: tri-blade" }
+chord_m = { todo = "caliper, blade chord at 75 % radius = 48 mm from hub centre (MEASUREMENTS.md 5)" }
+lift_slope_per_rad = { todo = "fit from thrust stand sweep (MEASUREMENTS.md 6)" }
+profile_drag_coeff = { todo = "fit from thrust stand torque (MEASUREMENTS.md 6)" }
+spinning_inertia_kgm2 = { todo = "spin-down test or weigh prop + bell and compute (MEASUREMENTS.md 7)" }
+
+[motor]
+kv_rpm_per_volt = { value = 1800.0, source = "hardware list 26_27, Drone tab: 1800 Kv 2807 (user 2026-11-30: trust the list)" }
+resistance_ohm = { todo = "milliohm meter / 4-wire across two motor leads (MEASUREMENTS.md 4)" }
+no_load_current_a = { todo = "current without prop at a fixed voltage (MEASUREMENTS.md 4)" }
+current_limit_a = { todo = "ESC firmware current-limit setting (ESC rated 60 A per hardware list, not the same thing) (MEASUREMENTS.md 4)" }
+active_braking = { todo = "ESC firmware setting 'damped light' / 'braking' on or off (MEASUREMENTS.md 4)" }
+
+[battery]
+cells_in_series = { value = 6, source = "hardware list 26_27, Drone tab: Li-ion 6S1P" }
+capacity_ah = { todo = "cell model datasheet (which 'Tesla' cell?) (MEASUREMENTS.md 9)" }
+cell_resistance_ohm = { todo = "cell datasheet DC-IR, or load step test on the pack (MEASUREMENTS.md 9)" }
+cell_ocv_curve = { todo = "cell datasheet discharge curve at low C, as [[soc, volts], ...] (MEASUREMENTS.md 9)" }
+wiring_resistance_ohm = { todo = "included in the pack load step test, else 0 with that note (MEASUREMENTS.md 9)" }
+
+[ground_effect]
+model = { value = "cheeseman_bennett", source = "model choice: Cheeseman & Bennett 1955; validate with hover tests at several heights (MEASUREMENTS.md 10)" }
+
+# Positions: motor spacing measured 140 mm front-rear, 195 mm left-right (measurement sheet rows 12, 13).
+# Motor outputs follow ArduPilot Quad-X numbering; spin must match the real props.
+[[rotors]]
+label = "front-right"
+ardupilot_output = 1
+position_from_datum_m = { value = [0.070, 0.0975, 0.0], source = "measurement sheet rows 12/13 (140 x 195 mm)" }
+spin = { todo = "check the CW/CCW sticker + FRAME_TYPE on the Cube; ArduPilot Quad-X default: ccw (MEASUREMENTS.md 11)" }
+
+[[rotors]]
+label = "rear-left"
+ardupilot_output = 2
+position_from_datum_m = { value = [-0.070, -0.0975, 0.0], source = "measurement sheet rows 12/13 (140 x 195 mm)" }
+spin = { todo = "check the CW/CCW sticker + FRAME_TYPE on the Cube; ArduPilot Quad-X default: ccw (MEASUREMENTS.md 11)" }
+
+[[rotors]]
+label = "front-left"
+ardupilot_output = 3
+position_from_datum_m = { value = [0.070, -0.0975, 0.0], source = "measurement sheet rows 12/13 (140 x 195 mm)" }
+spin = { todo = "check the CW/CCW sticker + FRAME_TYPE on the Cube; ArduPilot Quad-X default: cw (MEASUREMENTS.md 11)" }
+
+[[rotors]]
+label = "rear-right"
+ardupilot_output = 4
+position_from_datum_m = { value = [-0.070, 0.0975, 0.0], source = "measurement sheet rows 12/13 (140 x 195 mm)" }
+spin = { todo = "check the CW/CCW sticker + FRAME_TYPE on the Cube; ArduPilot Quad-X default: cw (MEASUREMENTS.md 11)" }

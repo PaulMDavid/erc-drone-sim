@@ -1,0 +1,10 @@
+name = "breezy, turbulent"
+
+[wind.mean]
+speed_mps = 5.0
+from_direction_deg = 270.0   # from the west
+reference_height_m = 10.0    # weather-station convention
+roughness_length_m = 0.03    # open flat land (Davenport class 3)
+
+[wind.turbulence]
+seed = 1

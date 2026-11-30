@@ -1,0 +1,38 @@
+[workspace]
+resolver = "3"
+members = ["crates/params", "crates/physics", "crates/wind", "crates/ardupilot-json", "crates/sim"]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+license = "MIT"
+
+[workspace.dependencies]
+nalgebra = "0.33"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+thiserror = "2"
+anyhow = "1"
+rand = "0.9"
+rand_distr = "0.5"
+clap = { version = "4", features = ["derive"] }
+
+drone-params = { path = "crates/params" }
+drone-physics = { path = "crates/physics" }
+drone-wind = { path = "crates/wind" }
+ardupilot-json = { path = "crates/ardupilot-json" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+similar_names = "allow"
+many_single_char_names = "allow"
+cast_precision_loss = "allow"
+doc_markdown = "allow"

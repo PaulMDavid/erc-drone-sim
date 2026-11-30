@@ -1,0 +1,15 @@
+[package]
+name = "drone-wind"
+description = "Wind field at the vehicle: log-law mean wind, Dryden turbulence (MIL-F-8785C), discrete gusts."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+nalgebra.workspace = true
+rand.workspace = true
+rand_distr.workspace = true
+drone-params.workspace = true
+
+[lints]
+workspace = true

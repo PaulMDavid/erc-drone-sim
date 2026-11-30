@@ -1,0 +1,65 @@
+# TEST FIXTURE: a generic 5-inch quad used only by unit tests.
+# These numbers are NOT the MAVEX drone and must never be copied into config/.
+name = "test fixture quad"
+
+[environment]
+gravity_mps2 = { value = 9.80665, source = "test fixture" }
+air_density_kgpm3 = { value = 1.225, source = "test fixture" }
+
+[airframe]
+mass_kg = { value = 0.8, source = "test fixture" }
+cog_from_datum_m = { value = [0.0, 0.0, 0.02], source = "test fixture" }
+inertia_diag_kgm2 = { value = [0.004, 0.004, 0.007], source = "test fixture" }
+inertia_products_kgm2 = { value = [0.0, 0.0, 0.0], source = "test fixture" }
+drag_area_m2 = { value = [0.01, 0.01, 0.03], source = "test fixture" }
+datum_height_on_ground_m = { value = 0.06, source = "test fixture" }
+
+[propeller]
+diameter_m = { value = 0.128, source = "test fixture" }
+pitch_m = { value = 0.1346, source = "test fixture" }
+blade_count = { value = 3, source = "test fixture" }
+chord_m = { value = 0.012, source = "test fixture" }
+lift_slope_per_rad = { value = 5.7, source = "test fixture" }
+profile_drag_coeff = { value = 0.02, source = "test fixture" }
+spinning_inertia_kgm2 = { value = 2e-5, source = "test fixture" }
+
+[motor]
+kv_rpm_per_volt = { value = 1800.0, source = "test fixture" }
+resistance_ohm = { value = 0.05, source = "test fixture" }
+no_load_current_a = { value = 1.0, source = "test fixture" }
+current_limit_a = { value = 60.0, source = "test fixture" }
+active_braking = { value = true, source = "test fixture" }
+
+[battery]
+cells_in_series = { value = 6, source = "test fixture" }
+capacity_ah = { value = 4.0, source = "test fixture" }
+cell_resistance_ohm = { value = 0.015, source = "test fixture" }
+wiring_resistance_ohm = { value = 0.005, source = "test fixture" }
+cell_ocv_curve = { value = [[0.0, 3.0], [1.0, 4.2]], source = "test fixture" }
+
+[ground_effect]
+model = { value = "cheeseman_bennett", source = "test fixture" }
+
+[[rotors]]
+label = "front-right"
+ardupilot_output = 1
+position_from_datum_m = { value = [0.07, 0.0975, 0.0], source = "test fixture" }
+spin = { value = "ccw", source = "test fixture" }
+
+[[rotors]]
+label = "rear-left"
+ardupilot_output = 2
+position_from_datum_m = { value = [-0.07, -0.0975, 0.0], source = "test fixture" }
+spin = { value = "ccw", source = "test fixture" }
+
+[[rotors]]
+label = "front-left"
+ardupilot_output = 3
+position_from_datum_m = { value = [0.07, -0.0975, 0.0], source = "test fixture" }
+spin = { value = "cw", source = "test fixture" }
+
+[[rotors]]
+label = "rear-right"
+ardupilot_output = 4
+position_from_datum_m = { value = [-0.07, 0.0975, 0.0], source = "test fixture" }
+spin = { value = "cw", source = "test fixture" }
