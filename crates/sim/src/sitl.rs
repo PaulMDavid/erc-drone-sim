@@ -12,15 +12,23 @@ use ardupilot_json::Link;
 use drone_physics::VehicleModel;
 
 use crate::session::Session;
+use crate::viewer::{CadMeshes, Viewer};
 
 const STATUS_PERIOD_S: f64 = 5.0;
 
-pub fn run(vehicle_path: &Path, scenario_path: &Path, bind: SocketAddr) -> anyhow::Result<()> {
+pub fn run(
+    vehicle_path: &Path,
+    scenario_path: &Path,
+    bind: SocketAddr,
+    viewer: bool,
+    cad: Option<&CadMeshes>,
+) -> anyhow::Result<()> {
     let vehicle_cfg = drone_params::load_vehicle(vehicle_path)?;
     let model =
         drone_physics::build(&vehicle_cfg).context("cannot simulate this vehicle yet (run `dronesim check`)")?;
     let scenario = drone_params::load_scenario(scenario_path)?;
 
+    let mut view = viewer.then(|| Viewer::spawn(&model, cad)).transpose()?;
     let mut link = Link::bind(bind, Duration::from_secs(1))?;
     eprintln!("{} / {}: waiting for ArduPilot SITL on udp {bind}", vehicle_cfg.name, scenario.name);
 
@@ -45,6 +53,9 @@ pub fn run(vehicle_path: &Path, scenario_path: &Path, bind: SocketAddr) -> anyho
         session.advance(&packet);
         link.send(&session.sensor_frame())?;
         last_frame = Some(packet.frame_count);
+        if let Some(view) = &mut view {
+            view.log(session.vehicle(), session.wind_ned())?;
+        }
 
         let v = session.vehicle();
         if v.time_s >= next_status_s {

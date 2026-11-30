@@ -17,6 +17,7 @@ anyhow = "1"
 rand = "0.9"
 rand_distr = "0.5"
 clap = { version = "4", features = ["derive"] }
+rerun = { version = "=0.43.2", default-features = false, features = ["sdk"] }
 
 drone-params = { path = "crates/params" }
 drone-physics = { path = "crates/physics" }

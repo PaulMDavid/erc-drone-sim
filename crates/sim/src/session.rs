@@ -34,6 +34,11 @@ impl Session {
         &self.vehicle
     }
 
+    /// Air velocity at the vehicle during the last physics step, NED.
+    pub fn wind_ned(&self) -> Vector3<f64> {
+        self.wind_ned
+    }
+
     /// Apply the motor commands and advance physics by one SITL frame.
     pub fn advance(&mut self, packet: &ServoPacket) {
         for (duty, mount) in self.duties.iter_mut().zip(&self.vehicle.model.rotors) {
