@@ -17,6 +17,11 @@ drone-params.workspace = true
 drone-physics.workspace = true
 drone-wind.workspace = true
 ardupilot-json.workspace = true
+rerun = { workspace = true, optional = true }
+
+[features]
+# 3D view in the rerun.io viewer (`rerun` binary must be on PATH, version 0.43.2).
+viewer = ["dep:rerun"]
 
 [lints]
 workspace = true

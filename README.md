@@ -26,7 +26,7 @@ Status (2026-11-30): 11 known, 23 TODO.
 | `crates/physics` | rigid body + rotors, RK4 integration, rotor aerodynamics, motor/ESC, battery, ground effect, body drag, ground contact |
 | `crates/wind` | log-law mean wind, Dryden turbulence (MIL-F-8785C), 1-cos gusts |
 | `crates/ardupilot-json` | SITL JSON protocol: servo packet parser, sensor line, UDP link |
-| `crates/sim` | `dronesim` binary: `check`, `sitl` |
+| `crates/sim` | `dronesim` binary: `check`, `sitl`; optional `viewer` feature (rerun.io 3D view, CAD meshes) |
 
 Config: `config/mavex_v2.toml` (vehicle), `config/scenarios/*.toml` (wind and run settings).
 
@@ -69,6 +69,16 @@ Tools/autotest/sim_vehicle.py -v ArduCopter -f quad --model JSON:127.0.0.1 --con
     --add-param-file=<drone params exported from Mission Planner>
 ```
 
+Demo with a live 3D view: ArduPilot flies the **test-fixture quad** (not the MAVEX) through a square,
+drawn with the MAVEX CAD meshes. Needs the rerun viewer 0.43.2 (`pip install rerun-sdk==0.43.2`) and pymavlink:
+
+```bash
+ARDUPILOT_DIR=~/ardupilot PYTHON=<python with pymavlink> ./scripts/fly_demo.sh
+```
+
+Controller settings for the demo: `config/ardupilot/demo_5inch.parm`, taken unchanged from ArduPilot's
+Holybro QAV250 frame file.
+
 `dronesim` must run first, or at the same time. SITL sends 400 Hz frames by default (`SIM_RATE_HZ`);
 each frame is split into physics steps no longer than `run.max_step_s` (1 ms).
 
@@ -77,6 +87,10 @@ each frame is split into physics steps no longer than `run.max_step_s` (1 ms).
    `lift_slope_per_rad` / `profile_drag_coeff` / `spinning_inertia_kgm2`.
 2. First SITL flight with the drone's real parameter file; compare hover throttle with the real drone.
 3. Sensors crate: TF-Luna (`rng_1`), GPS, simulated Pi camera for the autonomy stack.
-4. Viewer (rerun.io).
-5. Vortex-ring state model, feet contact, guard-ring effects; CFD (OpenFOAM on the CAD) for drag areas.
-6. Validation against flight logs: hover throttle, step responses, wind drift.
+4. Find out why the demo draws 25-46 A while steady hover needs about 3.5 A (suspect: the attitude loop
+   oscillating fast against the fixture's motor dynamics).
+5. **CFD (next step after the measurements):** OpenFOAM on the measured CAD. First the body drag per axis (props
+   removed) to fill `drag_area_m2`; then rotors as actuator discs to calibrate ground effect, guard-ring and
+   rotor-rotor interference. Results feed the fast model as coefficients; CFD itself is far too slow to fly with.
+6. Vortex-ring state model, feet contact.
+7. Validation against flight logs: hover throttle, step responses, wind drift.

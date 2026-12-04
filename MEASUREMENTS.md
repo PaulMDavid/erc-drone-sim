@@ -62,7 +62,7 @@ thin cylinder shell (weigh a spare bell if possible). Mark it as computed, not m
 ## 8. Body drag area (Cd*A per axis)
 - From flight logs, the cheapest way: fly steady forward legs at 2, 4, 6 and 8 m/s in calm air. Read pitch
   angle and throttle; the drag follows from the force balance. Repeat sideways.
-- Or OpenFOAM on the CAD STEP (kronos), props removed, at 5-10 m/s per axis.
+- Or OpenFOAM on the CAD STEP (own compute, not kronos: taojue property), props removed, at 5-10 m/s per axis.
 
 ## 9. Battery and air
 - **Cells:** identify the exact "Tesla" cell (open the wrap or ask the team), e.g. 18650 vs 21700 and the

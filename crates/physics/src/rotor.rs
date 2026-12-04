@@ -53,6 +53,10 @@ pub struct RotorLoads {
     pub in_plane_force_body: Vec3,
     pub advance_ratio: f64,
     pub induced_inflow_ratio: f64,
+    /// Speed at which the rotor pushes air through its disc (along body +z), m/s.
+    pub induced_velocity_mps: f64,
+    /// Thrust multiplier from ground effect (1 = out of ground effect).
+    pub ground_effect_factor: f64,
 }
 
 impl PropellerAero {
@@ -121,7 +125,7 @@ impl PropellerAero {
         thrust_factor: impl Fn(f64, f64) -> f64,
     ) -> RotorLoads {
         if omega_radps < MIN_OMEGA_RADPS {
-            return RotorLoads::default();
+            return RotorLoads { ground_effect_factor: 1.0, ..RotorLoads::default() };
         }
         let axis = thrust_axis_body();
         let tip_speed = omega_radps * self.radius_m;
@@ -139,12 +143,15 @@ impl PropellerAero {
 
         let q = rho * self.disc_area_m2() * tip_speed * tip_speed;
         let in_plane_dir = v_in_plane.try_normalize(1e-9).unwrap_or_else(Vec3::zeros);
+        let ground_effect_factor = thrust_factor(mu, lambda_induced);
         RotorLoads {
-            thrust_n: q * ct * thrust_factor(mu, lambda_induced),
+            thrust_n: q * ct * ground_effect_factor,
             drag_torque_nm: q * self.radius_m * cq,
             in_plane_force_body: -q * ch * in_plane_dir,
             advance_ratio: mu,
             induced_inflow_ratio: lambda_induced,
+            induced_velocity_mps: lambda_induced * tip_speed,
+            ground_effect_factor,
         }
     }
 }

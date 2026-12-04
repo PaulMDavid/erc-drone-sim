@@ -35,6 +35,13 @@ impl WindField {
         }
     }
 
+    /// The spatially defined part of the wind (mean profile + gusts) at any point, NED.
+    /// Turbulence is excluded: it is only simulated at the vehicle.
+    pub fn steady_at(&self, time_s: f64, position_ned_m: Vec3) -> Vec3 {
+        let mean = self.mean.map_or_else(Vec3::zeros, |m| m.velocity_ned(-position_ned_m.z));
+        mean + self.gusts.iter().map(|g| g.velocity_ned(time_s)).sum::<Vec3>()
+    }
+
     /// Advance by `dt` and return the air velocity at the vehicle, NED.
     pub fn step(&mut self, dt: f64, time_s: f64, position_ned_m: Vec3, vehicle_velocity_ned_mps: Vec3) -> Vec3 {
         let height = -position_ned_m.z;
