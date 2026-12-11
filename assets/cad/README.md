@@ -10,9 +10,9 @@ The physics never reads them.
 - Propeller meshes are named `P<rotor>_<CW|CCW>.stl`; the viewer spins them at the simulated rotor speed.
 - The frame is modelled from photos and the team's measurements (15 of 51 measured); battery size and part
   masses are assumptions. Treat the geometry as approximate.
-- Left out: the CubePilot FMU board mesh (16 MB, from CubePilot's STEP); `CubeHousing.stl` covers it.
 
 ## Licences
 - Propellers `P*_CW.stl`, `P*_CCW.stl`: derived from Printables model #948910 (5.1x5 tri-blade), CC BY 4.0,
   scaled to 128 mm and mirrored for CW.
+- `CubeFMUBoard_official.stl`: converted from CubePilot's published Cube STEP model; CubePilot's terms apply.
 - All other meshes: own modelling, MIT like the rest of the repo.
