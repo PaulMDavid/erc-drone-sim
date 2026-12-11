@@ -29,6 +29,9 @@ Status (2026-11-30): 11 known, 23 TODO.
 | `crates/sim` | `dronesim` binary: `check`, `sitl`; optional `viewer` feature (rerun.io 3D view, CAD meshes) |
 
 Config: `config/mavex_v2.toml` (vehicle), `config/scenarios/*.toml` (wind and run settings).
+CAD meshes for the 3D view: `assets/cad/meshes` (see [assets/cad/README.md](assets/cad/README.md); refresh with
+`scripts/sync_cad_meshes.sh`). Drone's own ArduPilot parameters: `config/ardupilot/mavex_v2_cube_2026-12-08.parm`
+(pulled from the Cube Black, ArduCopter 4.5.5).
 
 ## Physics models
 
@@ -70,7 +73,7 @@ Tools/autotest/sim_vehicle.py -v ArduCopter -f quad --model JSON:127.0.0.1 --con
 ```
 
 Demo with a live 3D view: ArduPilot flies the **test-fixture quad** (not the MAVEX) through a square,
-drawn with the MAVEX CAD meshes. Needs the rerun viewer 0.43.2 (`pip install rerun-sdk==0.43.2`) and pymavlink:
+drawn with the MAVEX CAD meshes from `assets/cad/meshes`. Needs the rerun viewer 0.43.2 (`pip install rerun-sdk==0.43.2`) and pymavlink:
 
 ```bash
 ARDUPILOT_DIR=~/ardupilot PYTHON=<python with pymavlink> ./scripts/fly_demo.sh

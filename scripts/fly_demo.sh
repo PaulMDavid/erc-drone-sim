@@ -7,7 +7,7 @@
 #   SCENARIO       scenario TOML (default: config/scenarios/breezy.toml)
 #   HOME_LOCATION  lat,lon,alt_m,heading_deg (default: TU Berlin main campus)
 #   AP_PARAMS      extra ArduPilot param file (default: config/ardupilot/demo_5inch.parm)
-#   CAD_MESHES     STL directory to draw on the drone (default: ../cad/out/meshes if present)
+#   CAD_MESHES     STL directory to draw on the drone (default: assets/cad/meshes)
 #   CAD_PROP_PLANE_MM  prop-plane height in the CAD frame (default: 9.2, from the prop meshes)
 #
 # Needs `rerun` 0.43.2 on PATH for the 3D view.
@@ -20,7 +20,7 @@ VEHICLE=${VEHICLE:-crates/physics/tests/fixtures/test_quad.toml}
 SCENARIO=${SCENARIO:-config/scenarios/breezy.toml}
 HOME_LOC=${HOME_LOCATION:-52.5125,13.3269,34,0}
 AP_PARAMS=${AP_PARAMS:-config/ardupilot/demo_5inch.parm}
-CAD_MESHES=${CAD_MESHES:-../cad/out/meshes}
+CAD_MESHES=${CAD_MESHES:-assets/cad/meshes}
 CAD_PROP_PLANE_MM=${CAD_PROP_PLANE_MM:-9.2}
 AP_PARAMS=$(realpath "$AP_PARAMS")
 if pgrep -x arducopter >/dev/null || pgrep -x dronesim >/dev/null; then
