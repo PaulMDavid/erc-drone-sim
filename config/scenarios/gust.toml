@@ -10,6 +10,6 @@ roughness_length_m = 0.03
 seed = 2
 
 [[wind.gusts]]
-start_s = 30.0
-duration_s = 2.0
+start_s = 65.0   # during the demo square (takeoff ~45 s)
+duration_s = 3.0
 peak_ned_mps = [0.0, 6.0, 0.0]   # 6 m/s towards the east
